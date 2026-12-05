@@ -1,0 +1,54 @@
+{
+  "$comment": "今動いていて、消えたら困る機能の一覧（正本: https://github.com/kimito-link/web-ios-android/blob/main/docs/ai-rules/11_NO_REGRESSION.md）。修正のたびに check-features-alive.mjs が全部そろっているか確かめる。新しい機能を作ったらここに足す。消すときは外して PR 本文に「消してよい: 機能名（理由）」を書く。",
+  "features": [
+    {
+      "name": "トップページ（写真を送るだけの申込み入口）",
+      "anchors": [
+        { "file": "index.html", "contains": "写真を送るだけ。" },
+        { "file": "index.html", "contains": "id=\"contact\"" },
+        { "file": "index.html", "contains": "data-cta href=\"#contact\"" }
+      ],
+      "smoke": [{ "path": "/", "contains": "写真を送るだけ" }]
+    },
+    {
+      "name": "手数料と振込目安の計算",
+      "anchors": [
+        { "file": "index.html", "contains": "id=\"sim-input\"" },
+        { "file": "site.js", "contains": "window.BP_calc" }
+      ],
+      "smoke": [{ "path": "/", "contains": "引かれる手数料は、ひとつだけ" }]
+    },
+    {
+      "name": "設定値（法人名・許可番号・LINE URL・手数料）の流し込み",
+      "anchors": [
+        { "file": "site.js", "contains": "data-cfg" },
+        { "file": "config.js", "contains": "FEE_RATE" }
+      ]
+    },
+    {
+      "name": "法定表示・特定商取引法の表記",
+      "anchors": [{ "file": "legal.html", "contains": "古物営業法に基づく表示" }],
+      "smoke": [{ "path": "/legal.html", "contains": "古物営業法に基づく表示" }]
+    },
+    {
+      "name": "目安額のレポートページ（売り先くらべ）",
+      "anchors": [
+        { "file": "report.html", "contains": "id=\"rp-item\"" },
+        { "file": "report-codec.js", "contains": "function decode" }
+      ]
+    },
+    {
+      "name": "「送るだけ」の裏側ページ",
+      "anchors": [{ "file": "uragawa/index.html", "contains": "「送るだけ」の裏側" }],
+      "smoke": [{ "path": "/uragawa/", "contains": "「送るだけ」の裏側" }]
+    },
+    {
+      "name": "Instagram の投稿を出す API",
+      "anchors": [
+        { "file": "api/instagram.js", "contains": "module.exports = async (req, res)" },
+        { "file": "functions/api/instagram.js", "contains": "export async function onRequestGet" },
+        { "file": "index.html", "contains": "id=\"ig-feed\"" }
+      ]
+    }
+  ]
+}
